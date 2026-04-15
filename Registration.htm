@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Enrollment | Comrade Coders</title>
+    
+    <style>
+        :root {
+            --primary-blue: #1a2a44;
+            --academic-gold: #c5a059;
+            --parchment-white: #fcfaf7;
+            --border-color: #d1d5db;
+        }
+
+        body {
+            background: linear-gradient(rgba(26, 42, 68, 0.9), rgba(26, 42, 68, 0.9)), 
+                        url("photo-1562774053-701939374585.jpg") center/cover no-repeat fixed;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Times New Roman", Times, serif;
+            color: var(--primary-blue);
+            padding: 20px;
+        }
+
+        .portal-frame {
+            display: flex;
+            background: var(--parchment-white);
+            border: 4px double var(--academic-gold);
+            border-radius: 4px;
+            overflow: hidden;
+            max-width: 1000px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .portal-sidebar {
+            background: var(--primary-blue);
+            padding: 60px 40px;
+            width: 30%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: white;
+            border-right: 2px solid var(--academic-gold);
+        }
+
+        .portal-sidebar h1 {
+            font-size: 36px;
+            font-weight: normal;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--academic-gold);
+            padding-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .portal-sidebar p {
+            font-size: 16px;
+            font-style: italic;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .registration-content {
+            padding: 50px 60px;
+            flex: 1;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .full-width { grid-column: span 2; }
+
+        label {
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--primary-blue);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"], input[type="textbox"], input[type="password"], input[type="date"] {
+            background: white;
+            border: 1px solid var(--border-color);
+            padding: 10px 12px;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 16px;
+            color: #333;
+            transition: all 0.2s ease;
+        }
+
+        input:focus {
+            outline: 2px solid var(--academic-gold);
+            border-color: transparent;
+        }
+
+        .gender-options {
+            display: flex;
+            gap: 15px;
+            margin-top: 5px;
+            align-items: center;
+        }
+
+        .gender-options label {
+            font-weight: normal;
+            text-transform: capitalize;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        input[type="radio"] {
+            accent-color: var(--primary-blue);
+        }
+
+        .btn-submit {
+            margin-top: 30px;
+            background: var(--primary-blue);
+            color: white;
+            border: 1px solid var(--academic-gold);
+            padding: 15px;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 18px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        .btn-submit:hover {
+            background: var(--academic-gold);
+            color: var(--primary-blue);
+        }
+
+        .institutional-seal {
+            font-size: 12px;
+            margin-top: 40px;
+            text-align: center;
+            opacity: 0.6;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 850px) {
+            .portal-frame { flex-direction: column; }
+            .portal-sidebar { width: 100%; padding: 40px; box-sizing: border-box; }
+            .registration-content { padding: 40px; }
+            .form-grid { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portal-frame">
+        <aside class="portal-sidebar">
+            <h1>Institutional Enrollment</h1>
+            <p>“Excellence through knowledge and integrity.”</p>
+            <p>Please provide your formal credentials to be recorded into the University registry.</p>
+            
+            <div class="institutional-seal">
+                ESTABLISHED 2026 <br>
+                COMRADE CODERS
+            </div>
+        </aside>
+
+        <main class="registration-content">
+            <form method="post" action="Registration.php">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>First Name</label>
+                        <input type="textbox" name="txtfn" placeholder="Given Name">
+                    </div>
+                    <div class="input-group">
+                        <label>Middle Name</label>
+                        <input type="textbox" name="txtsn" placeholder="Second Name">
+                    </div>
+                    <div class="input-group">
+                        <label>Last Name</label>
+                        <input type="textbox" name="txtln" placeholder="Family Name">
+                    </div>
+                    <div class="input-group">
+                        <label>Surname</label>
+                        <input type="textbox" name="txtsurn" placeholder="Ancestral Name">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Date of Birth</label>
+                        <input type="date" name="dob">
+                    </div>
+                    <div class="input-group">
+                        <label>Gender</label>
+                        <div class="gender-options">
+                            <input type="radio" name="gender" id="m" value="male"><label for="m">Male</label>
+                            <input type="radio" name="gender" id="f" value="female"><label for="f">Female</label>
+                            <input type="radio" name="gender" id="o" value="others"><label for="o">Other</label>
+                        </div>
+                    </div>
+
+                    <div class="input-group full-width">
+                        <label>Institutional User ID</label>
+                        <input type="text" name="txtuid" placeholder="Assign ID">
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" name="txtpwd" placeholder="Enter Password">
+                    </div>
+                    <div class="input-group">
+                        <label>Verify Password</label>
+                        <input type="password" name="txtrepwd" placeholder="Repeat Password">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">Submit Registration</button>
+            </form>
+        </main>
+    </div>
+
+</body>
+</html>

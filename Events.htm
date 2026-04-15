@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CMS Events | Comrade Coders</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1541339907198-e08756ebafe3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header { 
+            text-align: center; 
+            margin-bottom: 50px; 
+            color: white; 
+            text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+        
+        h1 { font-size: 3.5rem; margin: 0; font-weight: 800; letter-spacing: -1px; }
+        header p { font-size: 1.2rem; opacity: 0.9; margin-top: 10px; }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .compartment {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 50px 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-top: 8px solid #ddd;
+            cursor: pointer;
+        }
+
+        .compartment:hover {
+            transform: translateY(-12px);
+            background: rgba(255, 255, 255, 1);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+        }
+
+        .compartment h3 { font-size: 1.8rem; margin-bottom: 10px; color: #1a1a1a; }
+        .compartment p { color: #555; font-size: 1rem; }
+        .flash-mob { border-top-color: #ff4757; }
+        .mega-fest { border-top-color: #3742fa; }
+        .farewell  { border-top-color: #ffa502; }
+        .fresher   { border-top-color: #2ed573; }
+        .hackathon { border-top-color: #8e44ad; } 
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: none; 
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+        }
+        .modal-content {
+            background: #fff;
+            width: 90%;
+            max-width: 850px;
+            max-height: 85vh;
+            border-radius: 30px;
+            padding: 45px;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 40px;
+            cursor: pointer;
+            color: #ccc;
+        }
+        .close-btn:hover { color: #ff4757; }
+
+        .year-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .year-card {
+            background: #f8fafc;
+            border: 2px solid #edf2f7;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: 800;
+            color: #2d3748;
+            text-decoration: none;
+            font-size: 1.1rem;
+            display: block;
+        }
+
+        .year-card:hover {
+            background: #ff0000; 
+            color: white;
+            border-color: #ff0000;
+            transform: scale(1.05);
+        }
+
+        .upcoming-registration {
+            background: #eef2ff;
+            border: 2px dashed #3742fa;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 35px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .btn-register {
+            background: #3742fa;
+            color: white;
+            padding: 16px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 10px 20px rgba(55, 66, 250, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Comrade Coders Institutions</h1>
+            <p>Empowering Students through Excellence and Events</p>
+        </header>
+
+        <div class="event-grid">
+            <div class="compartment flash-mob" onclick="openModal('Flash Mob')">
+                <h3>Flash Mob</h3>
+                <p>Feel the rhythm and spontaneous energy.</p>
+            </div>
+            <div class="compartment mega-fest" onclick="openModal('Mega Fest')">
+                <h3>Mega Fest</h3>
+                <p>The annual flagship cultural extravaganza.</p>
+            </div>
+            <div class="compartment farewell" onclick="openModal('Farewell Day')">
+                <h3>Farewell</h3>
+                <p>Celebrating the journey of our graduates.</p>
+            </div>
+            <div class="compartment fresher" onclick="openModal('Fresher Day')">
+                <h3>Fresher's Day</h3>
+                <p>Starting the first chapter with a bang.</p>
+            </div>
+            <div class="compartment hackathon" onclick="openModal('Hackathons & Presentations')">
+                <h3>Hackathons</h3>
+                <p>Showcase innovation and technical prowess.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modal-title" style="font-size: 2.2rem; color: #1a1a1a; margin-top: 0;">Event Title</h2>
+            
+            <div class="upcoming-registration">
+                <div>
+                    <h3 style="margin:0; font-size: 1.4rem;">2026 Edition: Coming Soon!</h3>
+                    <p style="margin:8px 0 0 0; color:#4a5568;">Seats are filling fast. Register your group today.</p>
+                </div>
+                <a href="Registrat.htm" class="btn-register">Apply for 2026</a>
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid #eee; margin: 30px 0;">
+            <h4 style="color: #718096; text-transform: uppercase; letter-spacing: 1px;">Watch Highlights on YouTube</h4>
+            <div class="year-grid" id="year-container"></div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(title) {
+            document.getElementById('modal').style.display = 'flex';
+            document.getElementById('modal-title').innerText = title + " Portal";
+            
+            const yearContainer = document.getElementById('year-container');
+            yearContainer.innerHTML = ''; 
+
+            for (let year = 2025; year >= 2010; year--) {
+                const yearCard = document.createElement('a');
+                
+                const searchQuery = encodeURIComponent("Comrade Coders " + title + " " + year);
+                yearCard.href = "https://www.youtube.com/results?search_query=" + searchQuery; 
+                yearCard.target = "_blank"; 
+                
+                yearCard.className = 'year-card';
+                yearCard.innerText = year;
+                yearContainer.appendChild(yearCard);
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('modal')) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

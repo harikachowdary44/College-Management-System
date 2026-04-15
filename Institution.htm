@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Academic Portal | Comrade Coders</title>
+    <style>
+        :root {
+            --primary: #60a5fa;
+            --primary-dark: #2563eb;
+            --accent: #10b981;
+            --dark-overlay: rgba(2, 6, 23, 0.8);
+            --glass: rgba(255, 255, 255, 0.03);
+            --border-glass: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        
+       body {
+            height: 100vh;
+            background: linear-gradient(rgba(2, 6, 23, 0.75), rgba(2, 6, 23, 0.75)), 
+                        url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            overflow: hidden;
+            color: white;
+        }
+
+        @keyframes auroraBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: 0;
+        }
+
+        .overlay { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; z-index: 1; }
+        
+        .main-nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; width: 90%; max-width: 1100px; margin-top: 40px; }
+        
+        .nav-card { 
+            background: var(--glass); 
+            backdrop-filter: blur(20px); 
+            padding: 45px 15px; 
+            border-radius: 20px; 
+            border: 1px solid var(--border-glass); 
+            cursor: pointer; 
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-card::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(96, 165, 250, 0.1) 0%, transparent 70%);
+            opacity: 0; transition: 0.5s;
+        }
+
+        .nav-card:hover { 
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-12px) scale(1.02); 
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .nav-card:hover::after { opacity: 1; }
+
+        .modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.9); display: none; justify-content: center; align-items: center; z-index: 100;
+        }
+        
+        .modal-content {
+            background: #ffffff; color: #0f172a; padding: 40px; border-radius: 30px;
+            width: 95%; max-width: 1000px; min-height: 70vh; max-height: 90vh; overflow-y: auto; position: relative;
+        }
+
+        .view-header { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; border-bottom: 2px solid #f1f5f9; padding-bottom: 15px; }
+        .back-btn { cursor: pointer; color: var(--primary-dark); font-weight: 700; border: 2px solid var(--primary-dark); padding: 6px 16px; border-radius: 10px; transition: 0.3s; }
+        .back-btn:hover { background: var(--primary-dark); color: white; }
+
+        .item-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+        .clickable-item { 
+            padding: 24px; background: #f8fafc; border-radius: 18px; cursor: pointer; 
+            border-left: 6px solid var(--primary-dark); transition: 0.3s ease;
+        }
+        .clickable-item:hover { background: #f1f5f9; transform: translateX(8px); }
+
+        .student-table { width: 100%; border-collapse: collapse; margin-top: 15px; background: white; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; }
+        .student-table th { background: #f1f5f9; color: var(--primary-dark); padding: 15px; text-align: left; }
+        .student-table td { padding: 15px; border-bottom: 1px solid #f1f5f9; }
+
+        .close-btn { position: absolute; top: 20px; right: 25px; font-size: 35px; cursor: pointer; color: #cbd5e1; }
+
+        .slider-container { width: 100%; height: 480px; overflow: hidden; border-radius: 24px; position: relative; }
+        .slide-wrapper { display: flex; width: 300%; height: 100%; animation: slideAuto 15s infinite ease-in-out; }
+        .slide { width: 100%; height: 100%; position: relative; flex-shrink: 0; }
+        .slide img { width: 100%; height: 100%; object-fit: cover; }
+        .slide-label { position: absolute; bottom: 40px; left: 40px; background: rgba(0,0,0,0.7); backdrop-filter: blur(10px); color: white; padding: 12px 30px; border-radius: 12px; font-weight: 600; font-size: 1.1rem; border: 1px solid rgba(255,255,255,0.2); }
+
+        @keyframes slideAuto {
+            0%, 25% { transform: translateX(0%); }
+            33%, 58% { transform: translateX(-33.33%); }
+            66%, 92% { transform: translateX(-66.66%); }
+            100% { transform: translateX(0%); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="overlay">
+    <h1 style="font-size: 5.5rem; letter-spacing: 15px; font-weight: 900; filter: drop-shadow(0 0 20px rgba(96, 165, 250, 0.4));">COMRADE CODERS</h1>
+    <p style="font-size: 1.2rem; color: var(--primary); letter-spacing: 8px; text-transform: uppercase; font-weight: 300; margin-bottom: 10px;">The Next Frontier of Education</p>
+
+    <div class="main-nav">
+        <div class="nav-card" onclick="openModal('deptView')"><h3>🏛️ Departments</h3></div>
+        <div class="nav-card" onclick="openModal('labsView')"><h3>🔬 Research Labs</h3></div>
+        <div class="nav-card" onclick="openModal('libView')"><h3>📖 Digital Library</h3></div>
+        <div class="nav-card" onclick="openModal('canteenView')"><h3>☕ Social Space</h3></div>
+    </div>
+</div>
+
+<div id="mainModal" class="modal">
+    <div class="modal-content" id="modalBody"></div>
+</div>
+
+<script>
+    const generateStudentBatches = (prefix) => {
+        let batches = [];
+        const achievements = ["Hackathon Winner", "Research Paper Published", "Google Internship", "Open Source Contributor", "Coding Gold Medalist"];
+        const medals = ["🥇 Gold", "🥈 Silver", "🥉 Bronze", "None"];
+        for(let year = 2010; year <= 2025; year++) {
+            batches.push({
+                year: `Batch ${year}`,
+                students: [
+                    {id: `${prefix}-${year}-01`, name: `Student Ram`, medal: medals[0], achievement: achievements[0]},
+                    {id: `${prefix}-${year}-02`, name: `Student Siva`, medal: medals[1], achievement: achievements[1]},
+                    {id: `${prefix}-${year}-03`, name: `Student Krishna`, medal: medals[3], achievement: achievements[2]}
+                ]
+            });
+        }
+        return batches;
+    };
+
+    const academicData = {
+        departments: [
+            {
+                name: "School of Computing",
+                branches: [
+                    { 
+                        name: "Computer Science (CSE)", 
+                        faculty: [
+                            { name: "Dr. RAM", role: "HOD", bio: "Associative Proffessor." },
+                            { name: "Prof. Siva", role: "Senior Professor", bio: "Expert in oding." }
+                        ],
+                        studentBatches: generateStudentBatches("CSE")
+                    },
+                    { name: "Information Technology (IT)", faculty: [], studentBatches: [] }
+                ]
+            },
+            { name: "School of Electronics", branches: [] }
+        ]
+    };
+
+    const sliderData = {
+        labs: [
+            { img: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200", label: "Neural Network Center" },
+            { img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200", label: "Security Operations Lab" },
+            { img: "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=1200", label: "Hardware Prototyping" }
+        ],
+        lib: [
+            { img: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1200", label: "Knowledge Vault" },
+            { img: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1200", label: "Silent Study Pods" },
+            { img: "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1200", label: "Digital Commons" }
+        ],
+        canteen: [
+            { img: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200", label: "The Nexus Lounge" },
+            { img: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200", label: "Cyber Cafe" },
+            { img: "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200", label: "Rooftop Terrace" }
+        ]
+    };
+
+    const modal = document.getElementById('mainModal');
+    const modalBody = document.getElementById('modalBody');
+
+    function openModal(view) {
+        modal.style.display = 'flex';
+        if(view === 'deptView') renderDepartments();
+        else renderSlider(view);
+    }
+
+    function closeModal() { modal.style.display = 'none'; }
+
+    function renderDepartments() {
+        modalBody.innerHTML = `
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="view-header"><h2>Academic Schools</h2></div>
+            <div class="item-list">
+                ${academicData.departments.map((d, i) => `<div class="clickable-item" onclick="renderBranches(${i})"><strong>${d.name}</strong></div>`).join('')}
+            </div>`;
+    }
+
+    function renderBranches(dIdx) {
+        const d = academicData.departments[dIdx];
+        modalBody.innerHTML = `
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="view-header"><span class="back-btn" onclick="renderDepartments()">← Back</span><h2>${d.name}</h2></div>
+            <div class="item-list">
+                ${d.branches.map((b, i) => `<div class="clickable-item" onclick="renderCSEOptions(${dIdx}, ${i})"><strong>${b.name}</strong></div>`).join('')}
+            </div>`;
+    }
+
+    function renderCSEOptions(dIdx, bIdx) {
+        const b = academicData.departments[dIdx].branches[bIdx];
+        modalBody.innerHTML = `
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="view-header"><span class="back-btn" onclick="renderBranches(${dIdx})">← Back</span><h2>${b.name}</h2></div>
+            <div class="item-list">
+                <div class="clickable-item" onclick="renderFacultyList(${dIdx}, ${bIdx})"><strong>Faculty Profiles</strong></div>
+                <div class="clickable-item" onclick="renderStudentBatches(${dIdx}, ${bIdx})"><strong>Student Archive</strong></div>
+            </div>`;
+    }
+
+    function renderFacultyList(dIdx, bIdx) {
+        const b = academicData.departments[dIdx].branches[bIdx];
+        modalBody.innerHTML = `
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="view-header"><span class="back-btn" onclick="renderCSEOptions(${dIdx}, ${bIdx})">← Back</span><h2>Faculty</h2></div>
+            <div class="item-list">
+                ${b.faculty.map((f, i) => `<div class="clickable-item" onclick="renderFacultyProfile(${dIdx}, ${bIdx}, ${i})"><strong>${f.name}</strong></div>`).join('')}
+            </div>`;
+    }
+
+    function renderFacultyProfile(dIdx, bIdx, fIdx) {
+        const f = academicData.departments[dIdx].branches[bIdx].faculty[fIdx];
+        modalBody.innerHTML = `
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="view-header"><span class="back-btn" onclick="renderFacultyList(${dIdx}, ${bIdx})">← Back</span><h2>Detail</h2></div>
+            <div style="background:#f8fafc; padding:30px; border-radius:20px; border-left: 8px solid var(--primary-dark);">
+                <h2 style="color:var(--primary-dark)">${f.name}</h2>
+                <p style="margin:10px 0;"><strong>${f.role}</strong></p>
+                <p style="color:#334155;">${f.bio}</p>
+            </div>`;
+    }
+
+    function renderStudentBatches(dIdx, bIdx) {
+        const b = academicData.departments[dIdx].branches[bIdx];
+        modalBody.innerHTML = `
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="view-header"><span class="back-btn" onclick="renderCSEOptions(${dIdx}, ${bIdx})">← Back</span><h2>Year Selection</h2></div>
+            <div class="item-list">
+                ${b.studentBatches.map((batch, i) => `<div class="clickable-item" onclick="renderStudentAchievementTable(${dIdx}, ${bIdx}, ${i})"><strong>${batch.year}</strong></div>`).join('')}
+            </div>`;
+    }
+
+    function renderStudentAchievementTable(dIdx, bIdx, btIdx) {
+        const batch = academicData.departments[dIdx].branches[bIdx].studentBatches[btIdx];
+        modalBody.innerHTML = `
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="view-header"><span class="back-btn" onclick="renderStudentBatches(${dIdx}, ${bIdx})">← Back</span><h2>Records</h2></div>
+            <table class="student-table">
+                <thead><tr><th>ID</th><th>Name</th><th>Status</th><th>Achievement</th></tr></thead>
+                <tbody>
+                    ${batch.students.map(s => `
+                        <tr>
+                            <td><strong>${s.id}</strong></td>
+                            <td>${s.name}</td>
+                            <td>${s.medal}</td>
+                            <td><span style="background:#eff6ff; color:#1e40af; padding:4px 12px; border-radius:20px; font-size:0.8rem;">${s.achievement}</span></td>
+                        </tr>`).join('')}
+                </tbody>
+            </table>`;
+    }
+
+    function renderSlider(type) {
+        const key = type === 'labsView' ? 'labs' : (type === 'libView' ? 'lib' : 'canteen');
+        const data = sliderData[key];
+        const title = type.replace('View', '').toUpperCase();
+        modalBody.innerHTML = `
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="view-header"><h2>${title} TOUR</h2></div>
+            <div class="slider-container">
+                <div class="slide-wrapper">
+                    ${data.map(s => `
+                        <div class="slide">
+                            <img src="${s.img}">
+                            <div class="slide-label">${s.label}</div>
+                        </div>`).join('')}
+                </div>
+            </div>`;
+    }
+
+    window.onclick = e => { if (e.target == modal) closeModal(); }
+</script>
+
+</body>
+</html>

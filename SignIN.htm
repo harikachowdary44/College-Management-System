@@ -1,0 +1,140 @@
+<html> 
+    <head> 
+        <title>Sign IN | Comrade Coders</title> 
+        
+        <style> 
+            :root {
+                --primary-blue: #1a2a44;
+                --academic-gold: #c5a059;
+                --parchment-white: #fcfaf7;
+                --border-color: #d1d5db;
+            }
+
+            body {
+                background: linear-gradient(rgba(26, 42, 68, 0.85), rgba(26, 42, 68, 0.85)), 
+                            url("photo-1562774053-701939374585.jpg") center/cover no-repeat fixed;
+                height: 100vh;
+                margin: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-family: "Times New Roman", Times, serif;
+                color: var(--primary-blue);
+            }
+
+            .signin-card { 
+                background: var(--parchment-white);
+                padding: 50px 40px;
+                border-radius: 4px;
+                border: 3px double var(--academic-gold);
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+                width: 380px;
+                text-align: center;
+                animation: fadeIn 0.8s ease-out;
+            } 
+
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(15px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+
+            h2 {
+                margin-top: 0;
+                margin-bottom: 30px;
+                color: var(--primary-blue);
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                font-size: 1.8rem;
+                border-bottom: 1px solid var(--academic-gold);
+                padding-bottom: 10px;
+                font-weight: normal;
+            }
+
+            table {
+                width: 100%;
+            }
+
+            td {
+                padding: 12px 0;
+            }
+
+            input[type="text"], 
+            input[type="password"] {
+                width: 100%;
+                padding: 12px;
+                background: #ffffff;
+                border: 1px solid var(--border-color);
+                border-radius: 0; 
+                color: #333;
+                font-family: "Times New Roman", Times, serif;
+                font-size: 1rem;
+                outline: none;
+                transition: 0.3s;
+                box-sizing: border-box;
+            }
+
+            input[type="text"]:focus, 
+            input[type="password"]:focus {
+                border-color: var(--primary-blue);
+                box-shadow: 0 0 5px rgba(26, 42, 68, 0.2);
+                background: #fff;
+            }
+
+            input[type="submit"] {
+                width: 100%;
+                padding: 14px;
+                margin-top: 20px;
+                background: var(--primary-blue);
+                border: 1px solid var(--academic-gold);
+                color: white;
+                font-weight: bold;
+                font-family: "Times New Roman", Times, serif;
+                font-size: 1.1rem;
+                cursor: pointer;
+                transition: 0.3s;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+            }
+
+            input[type="submit"]:hover {
+                background: var(--academic-gold);
+                color: var(--primary-blue);
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            }
+
+            .footer-note {
+                margin-top: 25px;
+                font-size: 0.9rem;
+                font-style: italic;
+                color: #666;
+            }
+        </style> 
+    </head> 
+    <body> 
+        <div class="signin-card"> 
+            <h2>User Portal</h2> 
+            <form method="post" action="SignIN.php"> 
+                <table> 
+                    <tr> 
+                        <td> 
+                            <input type="text" name="txtuid" maxlength="20" placeholder="Username / ID"> 
+                        </td> 
+                    </tr> 
+                    <tr> 
+                        <td> 
+                            <input type="password" name="txtpwd" maxlength="20" placeholder="Access Password"> 
+                        </td> 
+                    </tr> 
+                    <tr> 
+                        <td> 
+                            <input type="submit" value="Authorize Access"> 
+                        </td> 
+                    </tr> 
+                </table> 
+            </form> 
+            <div class="footer-note">
+                Secured Institutional Mainframe
+            </div>
+        </div> 
+    </body> 
+</html>

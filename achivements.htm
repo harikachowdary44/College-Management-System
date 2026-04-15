@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Hall of Fame | Comrade Coders</title>
+    <style>
+        :root {
+            --primary: #1a2a44;
+            --gold: #c5a059;
+            --bg: #f4f7f9;
+        }
+        body { font-family: "Times New Roman", Times, serif; background: var(--bg); margin: 0; }
+        
+        .header {
+            background: var(--primary);
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 5px solid var(--gold);
+        }
+
+        .container { max-width: 1000px; margin: 50px auto; padding: 0 20px; }
+        
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-top: 4px solid var(--gold);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .badge {
+            background: var(--gold);
+            color: var(--primary);
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            font-weight: bold;
+            position: absolute;
+            top: 0; right: 0;
+            text-transform: uppercase;
+        }
+
+        h2 { color: var(--primary); margin-top: 0; }
+        .event { font-weight: bold; color: #b38f4d; text-transform: uppercase; font-size: 0.9rem; }
+        .desc { color: #555; font-style: italic; line-height: 1.5; }
+        
+        .btn-out { color: var(--gold); text-decoration: none; border: 1px solid var(--gold); padding: 5px 15px; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div>
+        <h2 style="margin:0; color:white;">Comrade Coders</h2>
+        <small>Welcome, <strong><?php echo $_SESSION["un"]; ?></strong></small>
+    </div>
+    <a href="SignIN.htm" class="btn-out">Sign Out</a>
+</div>
+
+<div class="container">
+    <h1 style="text-align:center; letter-spacing: 2px;">STUDENT ACHIEVEMENTS</h1>
+    
+    <div class="achievement-grid">
+        <div class="card">
+            <span class="badge">Winner</span>
+            <p class="event">Hackathon 2026</p>
+            <h3>Priya Darshini</h3>
+            <p class="desc">Awarded 1st place for designing a secure QR-based certificate verification system for the institution.</p>
+        </div>
+
+        <div class="card">
+            <span class="badge">Honors</span>
+            <p class="event">National Megafest</p>
+            <h3>Rahul Sharma</h3>
+            <p class="desc">Presented a high-impact technical paper on VLSI Subsystem Architectures and low-power CMOS logic.</p>
+        </div>
+
+        <div class="card">
+            <span class="badge">Winner</span>
+            <p class="event">Cyber Sprint</p>
+            <h3>Sneha Reddy</h3>
+            <p class="desc">Recognized for discovering and patching critical vulnerabilities in the institutional mainframe protocols.</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comrade Coders Institutions | Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url("photo-1562774053-701939374585.jpg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav {
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .logo {
+            color: white;
+            font-weight: 600;
+            font-size: 24px;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #00d2ff;
+        }
+
+        .hero {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            max-width: 700px;
+            color: white;
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 45px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            font-size: 18px;
+            font-weight: 300;
+            letter-spacing: 5px;
+            margin-bottom: 35px;
+            color: #00d2ff;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: 0.4s;
+            border: 1px solid transparent;
+        }
+
+        .btn-signin {
+            background: #00d2ff;
+            color: #000;
+        }
+
+        .btn-signup {
+            background: transparent;
+            border-color: white;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 210, 255, 0.4);
+            background: white;
+            color: black;
+        }
+
+        footer {
+            padding: 15px;
+            text-align: center;
+            color: rgba(255,255,255,0.6);
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">COMRADE CODERS INSTITUTIONS</div>
+        <div class="nav-links">
+            <a href="Institution.htm">About College</a>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="glass-card">
+            <h1>Comrade Coders Institute of Engineering and Technology</h1>
+            <h2>JUST CODE IT</h2>
+            
+            <p style="margin-bottom: 30px; line-height: 1.6; opacity: 0.9;">
+                Empowering the next generation of innovators through high-tech education and community-driven coding excellence.
+            </p>
+
+            <div class="btn-group">
+                <a href="SignIN.htm" class="btn btn-signin">SIGN IN</a>
+                <a href="Registration.htm" class="btn btn-signup">SIGNUP</a>
+                <a href="Events.htm" class="btn btn-signup">VIEW EVENTS</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2010 Comrade Coders Institutions. All Rights Reserved.
+    </footer>
+
+</body>
+</html>
